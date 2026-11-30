@@ -13,10 +13,10 @@ the interactive setup does, so there is one code path and the role never templat
 ## Install
 
 ```sh
-ansible-galaxy collection install diegoarias_tech.gatewatch
+ansible-galaxy collection install 'git+https://github.com/diegoarias-tech/gatewatch.git#/ansible/,v0.1.2'
 ```
 
-It needs `community.general` for the Arch package, which Galaxy installs with it.
+It needs `community.general` for the Arch package, which `ansible-galaxy` installs with it.
 
 ## Use
 

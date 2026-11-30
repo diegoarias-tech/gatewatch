@@ -113,3 +113,49 @@ jobs:
       - name: run the Molecule scenarios on Debian 12, Ubuntu 24.04 and Arch Linux
         working-directory: ansible
         run: molecule --base-config extensions/molecule/config.yml test --all
+
+  installer:
+    name: installer (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: debian-12
+            image: debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+            prepare: apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          - name: debian-13
+            image: debian:13@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+            prepare: apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          - name: ubuntu-22.04
+            image: ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+            prepare: apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          - name: ubuntu-24.04
+            image: ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+            prepare: apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          - name: archlinux
+            image: archlinux:base@sha256:375a401bb3c6376b37f40b6dfa25067db37ec78d0b7af67ae6315f43a0184a9d
+            prepare: pacman -Sy --noconfirm --needed curl
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: install the latest release with install.sh, signature included
+        env:
+          IMAGE: ${{ matrix.image }}
+          PREPARE: ${{ matrix.prepare }}
+        run: |
+          docker run --rm -e PREPARE \
+            -v "$PWD/install.sh:/install.sh:ro" \
+            -v "$(command -v cosign):/usr/local/bin/cosign:ro" \
+            "$IMAGE" sh -ec '
+              eval "$PREPARE" >/dev/null
+              sh /install.sh --yes --no-setup 2>&1 | tee /tmp/install.log
+              grep -q "signature verified with cosign" /tmp/install.log
+              grep -q "sha256 verified" /tmp/install.log
+              gatewatch version
+              test -f /usr/lib/systemd/system/gatewatch.service
+            '
