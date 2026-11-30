@@ -90,9 +90,9 @@ never reverse-resolved.
 
 ## Supported systems
 
-Debian 12 and 13, Ubuntu 22.04 and 24.04, and Arch Linux, on amd64 and
+Debian 12 and 13, Ubuntu 22.04, 24.04 and 26.04, and Arch Linux, on amd64 and
 arm64. OpenSSH 9.8 and later logs sessions as `sshd-session` and 10.0 adds
-`sshd-auth`; Ubuntu 24.04 starts sshd by socket activation. The SSH unit is
+`sshd-auth`; Ubuntu 24.04 and later start sshd by socket activation. The SSH unit is
 `ssh.service` on Debian and Ubuntu and `sshd.service` on Arch.
 
 ## Conventions

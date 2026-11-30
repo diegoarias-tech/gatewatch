@@ -68,7 +68,7 @@ make snapshot
 test/e2e/run.sh debian-12
 ```
 
-The distribution is one of `debian-12`, `debian-13`, `ubuntu-22.04`, `ubuntu-24.04` or `archlinux`. CI runs all five on every pull request and every push to `main`, in [`e2e.yml`](.github/workflows/e2e.yml).
+The distribution is one of `debian-12`, `debian-13`, `ubuntu-22.04`, `ubuntu-24.04`, `ubuntu-26.04` or `archlinux`. CI runs all six on every pull request and every push to `main`, in [`e2e.yml`](.github/workflows/e2e.yml).
 
 ## Code style
 

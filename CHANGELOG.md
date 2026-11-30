@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Ubuntu 26.04 is tested in CI, by the end-to-end suite and the one-line installer, and listed as supported.
+
 ## [0.1.2] - 2026-11-30
 
 ### Added
