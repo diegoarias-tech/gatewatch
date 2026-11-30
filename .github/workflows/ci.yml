@@ -85,7 +85,7 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: ansible/extensions/requirements.txt
-      - run: python -m pip install -r ansible/extensions/requirements.txt
+      - run: python -m pip install --require-hashes -r ansible/extensions/requirements.txt
       - run: ansible-lint
         working-directory: ansible
 
