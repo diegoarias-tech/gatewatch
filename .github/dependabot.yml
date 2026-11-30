@@ -33,6 +33,9 @@ updates:
 
   - package-ecosystem: docker
     directories: ["/test/e2e/images/*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     schedule:
       interval: weekly
     commit-message:
