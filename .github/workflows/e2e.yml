@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        distro: [debian-12, debian-13, ubuntu-22.04, ubuntu-24.04, archlinux]
+        distro: [debian-12, debian-13, ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, archlinux]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -134,6 +134,9 @@ jobs:
             prepare: apt-get update -qq && apt-get install -y -qq curl ca-certificates
           - name: ubuntu-24.04
             image: ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+            prepare: apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          - name: ubuntu-26.04
+            image: ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
             prepare: apt-get update -qq && apt-get install -y -qq curl ca-certificates
           - name: archlinux
             image: archlinux:base@sha256:375a401bb3c6376b37f40b6dfa25067db37ec78d0b7af67ae6315f43a0184a9d
