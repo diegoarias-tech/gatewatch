@@ -1,0 +1,21 @@
+                                                                                                    
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────╮  
+  │  ✓ Preflight   ✓ Slack   ● Watch   ○ Quiet   ○ PAM   ○ Review   ○ Install                    │  
+  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━───────────────────────────────────────────────────────────  │  
+  │                                                                                              │  
+  │  What should gatewatch alert on?  7 of 7 on                                                  │  
+  │                                                                                              │  
+  │  › ◉  Logins          Every SSH session, and where it came from                              │  
+  │    ◉  Failures        Failed logins, to flag a login that follows them                       │  
+  │    ◉  Privilege       sudo and su, who became root and what ran                              │  
+  │    ◉  Accounts        Users and groups added, removed or changed                             │  
+  │    ◉  Files           SSH keys, sudoers and other access files                               │  
+  │    ◉  Ports           New services listening on the network                                  │  
+  │    ◉  Boot            Server boots and reboots                                               │  
+  │                                                                                              │  
+  │  Noisy on a public server  off by default                                                    │  
+  │    ○  Failure digest  A daily summary of every failed login                                  │  
+  │    ○  Spike alert     An alert when failed logins pass 30 a minute                           │  
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯  
+     ↑↓ move   space toggle   enter continue   esc back   ctrl+c quit                               
+                                                                                                    

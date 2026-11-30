@@ -1,0 +1,13 @@
+                                                                                
+  ╭──────────────────────────────────────────────────────────────────────────╮  
+  │  ✓ Preflight  ● Slack  ○ Watch  ○ Quiet  ○ PAM  ○ Review  ○ Install      │  
+  │  ━━━━━━━━━━━━━━━━━━━━──────────────────────────────────────────────────  │  
+  │                                                                          │  
+  │  Paste the incoming webhook URL.                                         │  
+  │  App settings, Incoming Webhooks, Add New Webhook.                       │  
+  │                                                                          │  
+  │  › https://hooks.slack.com/services/...                                  │  
+  │                                                                          │  
+  ╰──────────────────────────────────────────────────────────────────────────╯  
+     enter continue   esc back   ctrl+c quit                                    
+                                                                                

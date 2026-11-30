@@ -1,0 +1,39 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Read the gatewatch unit
+      ansible.builtin.systemd_service:
+        name: gatewatch.service
+      register: gatewatch_unit
+
+    - name: Check gatewatch is running and starts at boot
+      ansible.builtin.assert:
+        that:
+          - gatewatch_unit.status.ActiveState == 'active'
+          - gatewatch_unit.status.UnitFileState == 'enabled'
+        fail_msg: "gatewatch.service is {{ gatewatch_unit.status.ActiveState }} and {{ gatewatch_unit.status.UnitFileState }}"
+
+    - name: Read the credentials directory
+      ansible.builtin.stat:
+        path: /etc/gatewatch/credentials/slack-token
+      register: gatewatch_token_file
+
+    - name: Check the token is stored readable by root only
+      ansible.builtin.assert:
+        that:
+          - gatewatch_token_file.stat.exists
+          - gatewatch_token_file.stat.mode == '0600'
+          - gatewatch_token_file.stat.pw_name == 'root'
+
+    - name: Read the configuration
+      ansible.builtin.slurp:
+        src: /etc/gatewatch/config.toml
+      register: gatewatch_config
+
+    - name: Check the configuration holds no secret
+      ansible.builtin.assert:
+        that:
+          - "'xoxb-' not in (gatewatch_config.content | b64decode)"
+          - "'10.0.0.0/8' in (gatewatch_config.content | b64decode)"

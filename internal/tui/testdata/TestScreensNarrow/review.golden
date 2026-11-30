@@ -1,0 +1,24 @@
+                                                            
+  ╭──────────────────────────────────────────────────────╮  
+  │  ✓ ✓ ✓ ✓ ✓ ● Review ○                                │  
+  │  ━━━━━━━━━━━━━━━━━━────────────────────────────────  │  
+  │                                                      │  
+  │  Ready to install. Nothing has been written yet.     │  
+  │                                                      │  
+  │  Slack           Slack app, channel C0123456789      │  
+  │  Watching        everything but privilege            │  
+  │  Noisy alerts    off                                 │  
+  │  Quiet networks  100.64.0.0/10                       │  
+  │  PAM hook        on                                  │  
+  │  Config          /etc/gatewatch/config.toml          │  
+  │  Secret          /etc/gatewatch/credentials/slack-…  │  
+  │                                                      │  
+  │  gatewatch APP 09:41                                 │  
+  │  ▌ SSH login on web-1                                │  
+  │  ▌ deploy  from  203.0.113.24  with key  q2Xh8m3Rk…  │  
+  │  ▌ Netherlands, DigitalOcean AS14061                 │  
+  │  ▌ First login from this network                     │  
+  │  ▌ OPEN  |  High  |  09:41  |  web-1  |  gatewatch   │  
+  ╰──────────────────────────────────────────────────────╯  
+     enter install   esc back   ctrl+c quit                 
+                                                            

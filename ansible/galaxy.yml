@@ -1,0 +1,27 @@
+---
+namespace: diegoarias_tech
+name: gatewatch
+version: 0.1.2
+readme: README.md
+authors:
+  - Diego Arias
+description: Install and configure gatewatch, which alerts in Slack on SSH logins, failures, sudo and what a session changes.
+license:
+  - MIT
+tags:
+  - security
+  - ssh
+  - monitoring
+  - slack
+  - linux
+dependencies:
+  community.general: ">=8.0.0"
+repository: https://github.com/diegoarias-tech/gatewatch
+documentation: https://github.com/diegoarias-tech/gatewatch/tree/main/ansible
+homepage: https://github.com/diegoarias-tech/gatewatch
+issues: https://github.com/diegoarias-tech/gatewatch/issues
+build_ignore:
+  - .ansible-lint
+  - .yamllint
+  - extensions
+  - "*.tar.gz"

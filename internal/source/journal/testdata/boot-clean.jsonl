@@ -1,0 +1,3 @@
+{"MESSAGE":"Started session-3.scope.","SYSLOG_IDENTIFIER":"systemd"}
+{"MESSAGE":"Reached target System Power Off.","SYSLOG_IDENTIFIER":"systemd"}
+{"MESSAGE":"Journal stopped","SYSLOG_IDENTIFIER":"systemd-journald"}

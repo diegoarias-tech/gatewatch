@@ -1,0 +1,30 @@
+{
+  "attachments": [
+    {
+      "color": "#22c55e",
+      "fallback": "[TEST] gatewatch can post and edit in this channel",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":white_check_mark:  *gatewatch test message*",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*PASSED*  |  posting and editing both work",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

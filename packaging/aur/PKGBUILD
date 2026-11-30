@@ -1,0 +1,25 @@
+# Maintainer: Diego Arias <diegoarias-tech at users dot noreply dot github dot com>
+pkgname=gatewatch-bin
+_pkgname=gatewatch
+pkgver=0.1.2
+pkgrel=1
+pkgdesc='SSH login and intrusion alerts for Linux servers, sent to Slack'
+arch=('x86_64' 'aarch64')
+url='https://github.com/diegoarias-tech/gatewatch'
+license=('MIT')
+depends=('systemd')
+provides=("${_pkgname}")
+conflicts=("${_pkgname}")
+options=('!strip' '!debug')
+source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_amd64.tar.gz")
+source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.tar.gz")
+sha256sums_x86_64=('0000000000000000000000000000000000000000000000000000000000000000')
+sha256sums_aarch64=('0000000000000000000000000000000000000000000000000000000000000000')
+
+package() {
+  install -Dm755 gatewatch "${pkgdir}/usr/bin/gatewatch"
+  install -Dm644 gatewatch.service "${pkgdir}/usr/lib/systemd/system/gatewatch.service"
+  install -Dm644 -t "${pkgdir}/usr/share/gatewatch/" geoip/*
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

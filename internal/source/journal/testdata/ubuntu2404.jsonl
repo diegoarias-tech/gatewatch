@@ -1,0 +1,10 @@
+{"__CURSOR":"s=8f2a;i=21;b=c41e;m=21;t=21;x=21","__REALTIME_TIMESTAMP":"1764500000000000","SYSLOG_IDENTIFIER":"sshd","_PID":"1201","MESSAGE":"Accepted password for ubuntu from 2001:db8::15 port 60022 ssh2"}
+{"__CURSOR":"s=8f2a;i=22;b=c41e;m=22;t=22;x=22","__REALTIME_TIMESTAMP":"1764500001000000","SYSLOG_IDENTIFIER":"sshd","_PID":"1202","MESSAGE":"Connection closed by invalid user test 203.0.113.99 port 52000 [preauth]"}
+{"__CURSOR":"s=8f2a;i=23;b=c41e;m=23;t=23;x=23","__REALTIME_TIMESTAMP":"1764500002000000","SYSLOG_IDENTIFIER":"sudo","_PID":"1300","MESSAGE":"ubuntu : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow"}
+{"__CURSOR":"s=8f2a;i=24;b=c41e;m=24;t=24;x=24","__REALTIME_TIMESTAMP":"1764500003000000","SYSLOG_IDENTIFIER":"sudo","_PID":"1301","MESSAGE":"pam_unix(sudo:auth): authentication failure; logname=ubuntu uid=1000 euid=0 tty=/dev/pts/1 ruser=ubuntu rhost=  user=ubuntu"}
+{"__CURSOR":"s=8f2a;i=25;b=c41e;m=25;t=25;x=25","__REALTIME_TIMESTAMP":"1764500004000000","SYSLOG_IDENTIFIER":"sudo","_PID":"1302","MESSAGE":"intern : user NOT in sudoers ; TTY=pts/2 ; PWD=/home/intern ; USER=root ; COMMAND=/bin/bash"}
+{"__CURSOR":"s=8f2a;i=26;b=c41e;m=26;t=26;x=26","__REALTIME_TIMESTAMP":"1764500005000000","SYSLOG_IDENTIFIER":"su","_PID":"1400","MESSAGE":"(to root) ubuntu on pts/1"}
+{"__CURSOR":"s=8f2a;i=27;b=c41e;m=27;t=27;x=27","__REALTIME_TIMESTAMP":"1764500006000000","SYSLOG_IDENTIFIER":"su","_PID":"1401","MESSAGE":"FAILED SU (to root) intern on pts/2"}
+{"__CURSOR":"s=8f2a;i=28;b=c41e;m=28;t=28;x=28","__REALTIME_TIMESTAMP":"1764500007000000","SYSLOG_IDENTIFIER":"su","_PID":"1401","MESSAGE":"pam_unix(su:auth): authentication failure; logname=intern uid=1002 euid=0 tty=pts/2 ruser=intern rhost=  user=root"}
+{"__CURSOR":"s=8f2a;i=29;b=c41e;m=29;t=29;x=29","__REALTIME_TIMESTAMP":"1764500008000000","SYSLOG_IDENTIFIER":"gpasswd","_PID":"1500","MESSAGE":"user intern added by root to group docker"}
+{"__CURSOR":"s=8f2a;i=30;b=c41e;m=30;t=30;x=30","__REALTIME_TIMESTAMP":"1764500009000000","SYSLOG_IDENTIFIER":"chage","_PID":"1501","MESSAGE":"changed password expiry for intern"}

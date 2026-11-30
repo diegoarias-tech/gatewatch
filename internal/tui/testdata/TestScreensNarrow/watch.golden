@@ -1,0 +1,21 @@
+                                                            
+  ╭──────────────────────────────────────────────────────╮  
+  │  ✓ ✓ ● Watch ○ ○ ○ ○                                 │  
+  │  ━━━━━━━━━━━───────────────────────────────────────  │  
+  │                                                      │  
+  │  What should gatewatch alert on?  7 of 7 on          │  
+  │                                                      │  
+  │  › ◉  Logins          Every SSH session, and where…  │  
+  │    ◉  Failures        Failed logins, to flag a log…  │  
+  │    ◉  Privilege       sudo and su, who became root…  │  
+  │    ◉  Accounts        Users and groups added, remo…  │  
+  │    ◉  Files           SSH keys, sudoers and other …  │  
+  │    ◉  Ports           New services listening on th…  │  
+  │    ◉  Boot            Server boots and reboots       │  
+  │                                                      │  
+  │  Noisy on a public server  off by default            │  
+  │    ○  Failure digest  A daily summary of every fai…  │  
+  │    ○  Spike alert     An alert when failed logins …  │  
+  ╰──────────────────────────────────────────────────────╯  
+     ↑↓ move   space toggle   enter continue   esc bac…     
+                                                            

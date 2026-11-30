@@ -1,0 +1,11 @@
+---
+profile: production
+strict: true
+offline: false
+exclude_paths:
+  - .cache/
+kinds:
+  - playbook: "extensions/molecule/resources/*.yml"
+  - playbook: "extensions/molecule/*/verify.yml"
+  - playbook: "extensions/molecule/*/side_effect.yml"
+  - requirements: "extensions/molecule/requirements.yml"

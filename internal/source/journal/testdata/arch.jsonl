@@ -1,0 +1,8 @@
+{"__CURSOR":"s=8f2a;i=61;b=c41e;m=61;t=61;x=61","__REALTIME_TIMESTAMP":"1764700000000000","SYSLOG_IDENTIFIER":"sshd-session","_PID":"3101","MESSAGE":"Accepted publickey for diego from 100.64.0.2 port 55000 ssh2: ECDSA SHA256:Qw1Er2Ty3Ui4Op5As6Df7Gh8Jk9Lz0Xc1Vb2Nm3Qw4E"}
+{"__CURSOR":"s=8f2a;i=62;b=c41e;m=62;t=62;x=62","__REALTIME_TIMESTAMP":"1764700001000000","SYSLOG_IDENTIFIER":"sshd-auth","_PID":"3102","MESSAGE":"Connection closed by authenticating user diego 100.64.0.3 port 55001 [preauth]"}
+{"__CURSOR":"s=8f2a;i=63;b=c41e;m=63;t=63;x=63","__REALTIME_TIMESTAMP":"1764700002000000","SYSLOG_IDENTIFIER":"sudo","_PID":"3200","MESSAGE":"   diego : TTY=pts/0 ; PWD=/home/diego ; USER=root ; COMMAND=/usr/bin/pacman -Syu"}
+{"__CURSOR":"s=8f2a;i=64;b=c41e;m=64;t=64;x=64","__REALTIME_TIMESTAMP":"1764700003000000","SYSLOG_IDENTIFIER":"su","_PID":"3300","MESSAGE":"(to postgres) diego on pts/0"}
+{"__CURSOR":"s=8f2a;i=65;b=c41e;m=65;t=65;x=65","__REALTIME_TIMESTAMP":"1764700004000000","SYSLOG_IDENTIFIER":"usermod","_PID":"3400","MESSAGE":"lock user 'guest' password"}
+{"__CURSOR":"s=8f2a;i=66;b=c41e;m=66;t=66;x=66","__REALTIME_TIMESTAMP":"1764700005000000","SYSLOG_IDENTIFIER":"groupmod","_PID":"3401","MESSAGE":"group changed in /etc/group (group ops/1005, new name: platform)"}
+{"__CURSOR":"s=8f2a;i=67;b=c41e;m=67;t=67;x=67","__REALTIME_TIMESTAMP":"1764700006000000","SYSLOG_IDENTIFIER":"sshd-session","_PID":"3103","MESSAGE":"Disconnected from user diego 100.64.0.2 port 55000"}
+not json

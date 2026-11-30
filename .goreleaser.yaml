@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: gatewatch
+
+before:
+  hooks:
+    - go mod verify
+    # Not dist/: goreleaser refuses a non-empty dist once the before hooks have run.
+    - sh scripts/fetch-geoip.sh build/geoip
+
+builds:
+  - id: gatewatch
+    main: ./cmd/gatewatch
+    binary: gatewatch
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X main.version={{ .Version }}
+      - -X main.commit={{ .FullCommit }}
+      - -X main.date={{ .CommitDate }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: gatewatch
+    ids:
+      - gatewatch
+    formats:
+      - tar.gz
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - src: LICENSE
+        info: &reproducible
+          mtime: "{{ .CommitDate }}"
+      - src: README.md
+        info: *reproducible
+      - src: internal/system/gatewatch.service
+        dst: gatewatch.service
+        strip_parent: true
+        info: *reproducible
+      - src: build/geoip/*
+        dst: geoip
+        strip_parent: true
+        info: *reproducible
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+  extra_files:
+    - glob: ./install.sh
+
+nfpms:
+  - id: packages
+    ids:
+      - gatewatch
+    package_name: gatewatch
+    file_name_template: "{{ .ConventionalFileName }}"
+    vendor: diegoarias-tech
+    homepage: https://github.com/diegoarias-tech/gatewatch
+    maintainer: Diego Arias <diegoarias-tech@users.noreply.github.com>
+    description: SSH login and intrusion alerts for Linux servers, sent to Slack.
+    license: MIT
+    section: admin
+    priority: optional
+    formats:
+      - deb
+      - rpm
+      - archlinux
+    bindir: /usr/bin
+    mtime: "{{ .CommitDate }}"
+    contents:
+      - src: internal/system/gatewatch.service
+        dst: /usr/lib/systemd/system/gatewatch.service
+        file_info:
+          mode: 0644
+      - src: build/geoip/*
+        dst: /usr/share/gatewatch/
+        file_info:
+          mode: 0644
+      - src: packaging/needrestart/gatewatch.conf
+        dst: /etc/needrestart/conf.d/gatewatch.conf
+        type: config
+        packager: deb
+        file_info:
+          mode: 0644
+      - src: README.md
+        dst: /usr/share/doc/gatewatch/README.md
+        file_info:
+          mode: 0644
+      - src: LICENSE
+        dst: /usr/share/doc/gatewatch/LICENSE
+        file_info:
+          mode: 0644
+      - src: LICENSE
+        dst: /usr/share/licenses/gatewatch/LICENSE
+        packager: archlinux
+        file_info:
+          mode: 0644
+    scripts:
+      postinstall: packaging/scripts/postinstall.sh
+      preremove: packaging/scripts/preremove.sh
+      postremove: packaging/scripts/postremove.sh
+    archlinux:
+      packager: Diego Arias <diegoarias-tech@users.noreply.github.com>
+      scripts:
+        postupgrade: packaging/scripts/postinstall.sh
+    rpm:
+      group: System Environment/Daemons
+      compression: zstd
+    deb:
+      compression: zstd
+
+sboms:
+  - id: archives
+    artifacts: archive
+  - id: packages
+    artifacts: package
+
+signs:
+  - id: checksums
+    cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args:
+      - sign-blob
+      - --bundle=${signature}
+      - --yes
+      - ${artifact}
+    output: true
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+metadata:
+  mod_timestamp: "{{ .CommitTimestamp }}"
+
+report_sizes: true
+
+changelog:
+  use: github
+  sort: asc
+  abbrev: 7
+  groups:
+    - title: Security
+      regexp: '(?i)^.*\b(security|harden|cve|vuln)'
+      order: 0
+    - title: New
+      regexp: '(?i)^.*\b(add|support|introduce|enable)\b'
+      order: 1
+    - title: Fixes
+      regexp: '(?i)^.*\b(fix|correct|handle)\b'
+      order: 2
+    - title: Dependencies
+      regexp: '(?i)^.*\b(bump|deps?)\b'
+      order: 3
+    - title: Other
+      order: 999
+  filters:
+    exclude:
+      - '(?i)^.*\b(typo|wip)\b'
+      - "^Merge "
+
+release:
+  github:
+    owner: diegoarias-tech
+    name: gatewatch
+  draft: false
+  prerelease: auto
+  mode: replace
+  extra_files:
+    - glob: ./install.sh
+  footer: |
+    ## Install
+
+    ```sh
+    curl -fsSL https://github.com/diegoarias-tech/gatewatch/releases/download/{{ .Tag }}/install.sh | sh -s -- --version {{ .Tag }}
+    ```
+
+    ## Verify
+
+    ```sh
+    cosign verify-blob \
+      --bundle checksums.txt.sigstore.json \
+      --certificate-identity "https://github.com/diegoarias-tech/gatewatch/.github/workflows/release.yml@refs/tags/{{ .Tag }}" \
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+      checksums.txt
+    sha256sum --ignore-missing -c checksums.txt
+    gh attestation verify <file> --repo diegoarias-tech/gatewatch
+    ```
+
+    GeoIP data by [DB-IP](https://db-ip.com), licensed under CC BY 4.0.

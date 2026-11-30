@@ -1,0 +1,9 @@
+---
+- name: Remove gatewatch
+  hosts: all
+  tasks:
+    - name: Remove gatewatch with its configuration and state
+      ansible.builtin.include_role:
+        name: diegoarias_tech.gatewatch.gatewatch
+      vars:
+        gatewatch_state: absent

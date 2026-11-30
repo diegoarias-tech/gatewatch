@@ -1,0 +1,55 @@
+---
+- name: Read the installed packages
+  ansible.builtin.package_facts:
+
+# A prerelease such as 0.2.0-rc1 is 0.2.0~rc1 in a .deb; an Arch package is named 0.2.0rc1 but pacman reports 0.2.0.
+- name: Name the release package for this host
+  vars:
+    gatewatch_installed: "{{ ansible_facts['packages']['gatewatch'] | default([]) | map(attribute='version') | first | default('') }}"
+    gatewatch_package_version: "{{ gatewatch_version | replace('-', '~' if ansible_facts['os_family'] == 'Debian' else '') }}"
+    gatewatch_reported_version: "{{ gatewatch_package_version if ansible_facts['os_family'] == 'Debian' else gatewatch_version | regex_replace('-.*$', '') }}"
+  ansible.builtin.set_fact:
+    gatewatch_package_file: >-
+      {{
+        'gatewatch_' ~ gatewatch_package_version ~ '_' ~ {'x86_64': 'amd64', 'aarch64': 'arm64'}[ansible_facts['architecture']] ~ '.deb'
+        if ansible_facts['os_family'] == 'Debian' else
+        'gatewatch-' ~ gatewatch_package_version ~ '-1-' ~ ansible_facts['architecture'] ~ '.pkg.tar.zst'
+      }}
+    gatewatch_package_current: "{{ gatewatch_installed is match('^' ~ (gatewatch_reported_version | regex_escape) ~ '(-|$)') }}"
+
+- name: Download and install the package
+  when: not gatewatch_package_current
+  block:
+    - name: Create a download directory
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: gatewatch.
+      register: gatewatch_download_dir
+
+    - name: Download the package and check it against checksums.txt
+      ansible.builtin.get_url:
+        url: "{{ gatewatch_release_url }}/v{{ gatewatch_version }}/{{ gatewatch_package_file }}"
+        checksum: "sha256:{{ gatewatch_release_url }}/v{{ gatewatch_version }}/checksums.txt"
+        dest: "{{ gatewatch_download_dir.path }}/{{ gatewatch_package_file }}"
+        mode: "0644"
+
+    - name: Install the package on Debian and Ubuntu
+      ansible.builtin.apt:
+        deb: "{{ gatewatch_download_dir.path }}/{{ gatewatch_package_file }}"
+        allow_downgrade: true
+      when: ansible_facts['os_family'] == 'Debian'
+      notify: Restart gatewatch
+
+    - name: Install the package on Arch Linux
+      community.general.pacman:
+        name: "{{ gatewatch_download_dir.path }}/{{ gatewatch_package_file }}"
+        state: present
+      when: ansible_facts['os_family'] == 'Archlinux'
+      notify: Restart gatewatch
+
+  always:
+    - name: Remove the download directory
+      ansible.builtin.file:
+        path: "{{ gatewatch_download_dir.path }}"
+        state: absent
+      when: gatewatch_download_dir.path is defined

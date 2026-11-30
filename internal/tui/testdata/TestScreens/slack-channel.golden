@@ -1,0 +1,13 @@
+                                                                                
+  ╭──────────────────────────────────────────────────────────────────────────╮  
+  │  ✓ Preflight  ● Slack  ○ Watch  ○ Quiet  ○ PAM  ○ Review  ○ Install      │  
+  │  ━━━━━━━━━━━━━━━━━━━━──────────────────────────────────────────────────  │  
+  │                                                                          │  
+  │  Which channel should alerts go to?                                      │  
+  │  Open the channel, click its name, copy the ID at the bottom.            │  
+  │                                                                          │  
+  │  › C0123456789                                                           │  
+  │                                                                          │  
+  ╰──────────────────────────────────────────────────────────────────────────╯  
+     enter continue   esc back   ctrl+c quit                                    
+                                                                                

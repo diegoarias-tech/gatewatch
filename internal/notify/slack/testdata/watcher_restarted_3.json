@@ -1,0 +1,22 @@
+{
+  "attachments": [
+    {
+      "color": "#a7aeb1",
+      "fallback": "gatewatch restarted 3 times on web-1",
+      "blocks": [
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": ":arrows_counterclockwise:  *gatewatch restarted 3 times* on web-1  |  last down 7s  |  <!date^1795971949^{date_short_pretty} at {time_secs}|2026-11-29 17:05:49 UTC>  |  Debian 13  |  version 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

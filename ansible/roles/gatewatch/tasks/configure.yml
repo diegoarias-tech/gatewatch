@@ -1,0 +1,56 @@
+---
+- name: Check the Slack settings
+  ansible.builtin.assert:
+    that: >-
+      (gatewatch_slack_mode == 'bot'
+        and gatewatch_slack_token | default('') | length > 0
+        and gatewatch_slack_channel is match('^[CG][A-Z0-9]+$'))
+      or
+      (gatewatch_slack_mode == 'webhook'
+        and gatewatch_slack_webhook | default('') | length > 0)
+    fail_msg: >-
+      gatewatch_slack_mode is {{ gatewatch_slack_mode }}: bot needs gatewatch_slack_token and
+      gatewatch_slack_channel (an ID starting with C or G), webhook needs gatewatch_slack_webhook.
+    quiet: true
+
+- name: Build the setup command
+  ansible.builtin.set_fact:
+    gatewatch_setup_argv: >-
+      {{
+        ['gatewatch', 'setup', '--non-interactive', '--output', 'json', '--slack-mode', gatewatch_slack_mode]
+        + (['--slack-channel', gatewatch_slack_channel, '--slack-token-file', '-']
+           if gatewatch_slack_mode == 'bot' else ['--slack-webhook-file', '-'])
+        + ['--watch', gatewatch_watch | join(',')]
+        + (gatewatch_quiet_networks | map('regex_replace', '^', '--quiet-network=') | list)
+        + (['--host-name', gatewatch_host_name] if gatewatch_host_name | length > 0 else [])
+        + (['--pam-hook'] if gatewatch_pam_hook else [])
+        + (['--failure-digest'] if gatewatch_failure_digest else [])
+        + (['--spike-alert'] if gatewatch_spike_alert else [])
+      }}
+
+# no_log hides the binary's error too, so the failure is reported by the next task.
+- name: Run the non-interactive setup
+  ansible.builtin.command:
+    argv: "{{ gatewatch_setup_argv }}"
+    stdin: "{{ gatewatch_slack_token if gatewatch_slack_mode == 'bot' else gatewatch_slack_webhook }}"
+    stdin_add_newline: false
+  environment: "{{ gatewatch_setup_environment }}"
+  register: gatewatch_setup
+  changed_when: gatewatch_setup.rc == 0 and (gatewatch_setup.stdout | from_json)['changed']
+  failed_when: false
+  no_log: true
+  notify: Restart gatewatch
+
+- name: Report a failed setup
+  ansible.builtin.fail:
+    msg: >-
+      gatewatch setup exited {{ gatewatch_setup.rc }}
+      ({{ {1: 'invalid input', 2: 'Slack rejected the credentials or the channel'}[gatewatch_setup.rc] | default('unexpected error') }}):
+      {{ gatewatch_setup.stderr | default('') | trim }}
+  when: gatewatch_setup.rc != 0
+
+- name: Start gatewatch at boot
+  ansible.builtin.systemd_service:
+    name: gatewatch.service
+    enabled: true
+    state: started

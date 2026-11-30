@@ -1,0 +1,17 @@
+                                                            
+  ╭──────────────────────────────────────────────────────╮  
+  │  ✓ ● Slack ○ ○ ○ ○ ○                                 │  
+  │  ━━━━━━━━━─────────────────────────────────────────  │  
+  │                                                      │  
+  │  Connect a Slack app.                                │  
+  │                                                      │  
+  │  1  Create the app from the manifest                 │  
+  │     api.slack.com/apps                               │  
+  │  2  Install it to your workspace                     │  
+  │  3  Paste the Bot User OAuth Token                   │  
+  │                                                      │  
+  │  › xoxb-                                             │  
+  │                                                      │  
+  ╰──────────────────────────────────────────────────────╯  
+     enter continue   esc back   ctrl+c quit                
+                                                            

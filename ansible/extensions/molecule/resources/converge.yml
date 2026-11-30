@@ -1,0 +1,7 @@
+---
+- name: Converge
+  hosts: all
+  tasks:
+    - name: Install and configure gatewatch
+      ansible.builtin.include_role:
+        name: diegoarias_tech.gatewatch.gatewatch

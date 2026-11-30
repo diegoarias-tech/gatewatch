@@ -1,0 +1,48 @@
+{
+  "attachments": [
+    {
+      "color": "#3b82f6",
+      "fallback": "[OPEN] Medium: package update changed 4 watched files on web-1",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":package:  *Package update on web-1*",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "`dpkg`  changed 4 watched files  in  `/etc/pam.d`\ncommon-auth, common-password, common-session, common-session-noninteractive",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "libpam0g 1.5.3-5ubuntu5.7, libpam-modules 1.5.3-5ubuntu5.7 and libpam-runtime 1.5.3-5ubuntu5.7",
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*OPEN*  |  Medium  |  <!date^1795971852^{date_short_pretty} at {time_secs}|2026-11-29 17:04:12 UTC>  |  web-1  |  gatewatch 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

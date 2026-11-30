@@ -1,0 +1,20 @@
+#cloud-config
+# cloud-init keeps a copy of user-data on the host and the metadata service serves it: use a token you can rotate.
+write_files:
+  - path: /run/gatewatch-slack-token
+    owner: root:root
+    permissions: "0600"
+    content: xoxb-REPLACE-WITH-YOUR-BOT-TOKEN
+
+runcmd:
+  - curl -fsSL https://github.com/diegoarias-tech/gatewatch/releases/latest/download/install.sh | sh -s -- --no-setup --yes
+  - >-
+    sh -c 'gatewatch setup --non-interactive
+    --slack-mode bot
+    --slack-channel C0123456789
+    --slack-token-file /run/gatewatch-slack-token
+    --watch logins,failures,privilege,accounts,files,ports,boot
+    --output json;
+    status=$?;
+    rm -f /run/gatewatch-slack-token;
+    exit $status'

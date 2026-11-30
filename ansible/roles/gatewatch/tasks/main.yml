@@ -1,0 +1,25 @@
+---
+- name: Check the host is supported
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] in ['Debian', 'Archlinux']
+      - ansible_facts['architecture'] in ['x86_64', 'aarch64']
+      - ansible_facts['service_mgr'] == 'systemd'
+    fail_msg: >-
+      gatewatch supports Debian, Ubuntu and Arch Linux on x86_64 and aarch64 with systemd;
+      this host is {{ ansible_facts['distribution'] }} on {{ ansible_facts['architecture'] }}
+      with {{ ansible_facts['service_mgr'] }}.
+    quiet: true
+
+- name: Install and configure gatewatch
+  when: gatewatch_state == 'present'
+  block:
+    - name: Install the release package
+      ansible.builtin.include_tasks: install.yml
+
+    - name: Configure through the non-interactive setup
+      ansible.builtin.include_tasks: configure.yml
+
+- name: Remove gatewatch
+  ansible.builtin.include_tasks: remove.yml
+  when: gatewatch_state == 'absent'

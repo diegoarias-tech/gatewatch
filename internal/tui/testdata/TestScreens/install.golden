@@ -1,0 +1,16 @@
+                                                                                
+  ╭──────────────────────────────────────────────────────────────────────────╮  
+  │  ✓ Preflight  ✓ Slack  ✓ Watch  ✓ Quiet  ✓ PAM  ✓ Review  ● Install      │  
+  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━────  │  
+  │                                                                          │  
+  │  Installed, gatewatch is running                                         │  
+  │                                                                          │  
+  │  ✓  Write the configuration                                              │  
+  │  ✓  Store the Slack secret                                               │  
+  │  ✓  Install the systemd unit                                             │  
+  │  ✓  Add the PAM hook                                                     │  
+  │  ✓  Start gatewatch                                                      │  
+  │  ✓  Send the first heartbeat                                             │  
+  ╰──────────────────────────────────────────────────────────────────────────╯  
+     enter continue                                                             
+                                                                                

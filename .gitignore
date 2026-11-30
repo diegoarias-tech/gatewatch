@@ -1,0 +1,6 @@
+/dist/
+/gatewatch
+*.test
+coverage.out
+.claude/
+/build/

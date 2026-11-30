@@ -1,0 +1,30 @@
+{
+  "attachments": [
+    {
+      "color": "#3b82f6",
+      "fallback": "[OPEN] Medium: port 4444/tcp opened on web-1",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":electric_plug:  *New listening port on web-1*\n`4444/tcp`  opened  by  `nc`",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*OPEN*  |  Medium  |  <!date^1795971852^{date_short_pretty} at {time_secs}|2026-11-29 17:04:12 UTC>  |  web-1  |  gatewatch 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

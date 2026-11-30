@@ -1,0 +1,14 @@
+                                                                                
+  ╭──────────────────────────────────────────────────────────────────────────╮  
+  │  ✓ Preflight  ✓ Slack  ✓ Watch  ● Quiet  ○ PAM  ○ Review  ○ Install      │  
+  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━────────────────────────────────  │  
+  │                                                                          │  
+  │  Logins from these networks raise no alert.                              │  
+  │  Optional. Leave it empty to treat every network the same.               │  
+  │                                                                          │  
+  │  ✓  Tailscale found, its range is filled in                              │  
+  │                                                                          │  
+  │  › 100.64.0.0/10                                                         │  
+  ╰──────────────────────────────────────────────────────────────────────────╯  
+     enter continue   esc back   ctrl+c quit                                    
+                                                                                

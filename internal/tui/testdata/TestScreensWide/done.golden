@@ -1,0 +1,22 @@
+                                                                                                    
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────╮  
+  │  ✓ Preflight   ✓ Slack   ✓ Watch   ✓ Quiet   ✓ PAM   ✓ Review   ✓ Install                    │  
+  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │  
+  │                                                                                              │  
+  │         ⢀⡠⠤⠖⠒⠗⠒⠦⠤⣀                                                                           │  
+  │       ⡠⠾⠇ ⣀⡤⠤⠥⠤⣄⡀ ⠹⢦⡀                                                                        │  
+  │     ⢀⠞ ⢀⡴⠋⠉⠁⡀⡅⡀ ⠉⠳⣄ ⠙⣆                                                                       │  
+  │     ⡞⠃⢠⠋ ⢠⢂⠵⠒⠗⠪⣕⠢⡀⠈⢣ ⠈⡆                                                                      │  
+  │    ⢸  ⡏ ⠠⢡⠃⢠⢒⡒⡄ ⢳⢱ ⠈⡟⠁⢹      gatewatch is running                                            │  
+  │    ⢹⠁⠁⡇⠁⠩⢹⡁⠘⠴⠦⠃⣐⣽⠭⢅⠅⡇⠅⢽⠁                                                                     │  
+  │    ⠈⣆ ⠻⡀ ⠱⡑⠤⣀⣄⣨⢿⣷⣕⢕⣽⢅⠕⡏      The next SSH login on this server is posted to Slack.           │  
+  │     ⠘⣄ ⠹⢦⡀ ⠁⠂⠇⠂⠁⠈⣻⣿⢽⢵⡝⠃                                                                      │  
+  │      ⠈⠢⣀ ⠉⠒⠦⢤⡥⠤⠖⠊⠁⢈⡻⠋                                                                        │  
+  │        ⠈⠱⠶⠤⣀⣀⣅⣀⡠⠤⠚⠋                                                                          │  
+  │                                                                                              │  
+  │  gatewatch status     Health and recent alerts                                               │  
+  │  gatewatch doctor     Checks the journal, Slack and permissions                              │  
+  │  gatewatch uninstall  Removes everything it installed                                        │  
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯  
+     enter finish                                                                                   
+                                                                                                    

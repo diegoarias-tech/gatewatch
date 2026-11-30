@@ -1,0 +1,12 @@
+                                                                                                    
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────╮  
+  │  ✓ Preflight   ● Slack   ○ Watch   ○ Quiet   ○ PAM   ○ Review   ○ Install                    │  
+  │  ━━━━━━━━━━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────  │  
+  │                                                                                              │  
+  │  How should gatewatch reach Slack?                                                           │  
+  │                                                                                              │  
+  │  ›  Slack app         Recommended, updates alerts in place                                   │  
+  │     Incoming webhook  One URL, cannot edit alerts                                            │  
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯  
+     ↑↓ choose   enter select   esc back   ctrl+c quit                                              
+                                                                                                    

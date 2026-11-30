@@ -1,0 +1,21 @@
+                                                            
+  ╭──────────────────────────────────────────────────────╮  
+  │  ✓ ✓ ✓ ✓ ✓ ✓ ✓                                       │  
+  │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │  
+  │                                                      │  
+  │       ⢀⣠⠤⠒⠒⠗⠒⠦⢤⡀                                     │  
+  │     ⢀⠔⠛⢀⣠⡤⠔⠗⠤⠤⣀⠈⠛⢄                                   │  
+  │    ⣰⡃⢀⡔⠋ ⣀⣤⣥⠤⡀⠈⠳⣄⠈⢳⡀                                 │  
+  │   ⢠⠋⠁⡞ ⣐⡾⠊⣁⣁⠉⠳⡵⡀⠘⣆ ⢧     gatewatch is running        │  
+  │   ⢼⠄⢴⠇⠄⣶⠅⢸⢐⡂⡇ ⢽⠇⠄⣽⠄⢽⠄                                │  
+  │   ⠸⡄ ⣷ ⢪⢧⡀⠉⠉⠠⣶⣷⢕⢅⡗⢅⡽     The next SSH login on this  │  
+  │    ⢳⡀⠘⢦⡄⠉⠫⠵⠷⠏⠛⠻⣿⣿⢕⣵⠇     server is posted to Slack.  │  
+  │     ⠑⢄⡀⠙⠢⠤⢄⣅⠤⠴⠚⠉⣻⠟⠁                                  │  
+  │       ⠙⠶⠤⣄⣈⣅⣀⡤⠴⠾⠁                                    │  
+  │                                                      │  
+  │  gatewatch status     Health and recent alerts       │  
+  │  gatewatch doctor     Checks the journal, Slack an…  │  
+  │  gatewatch uninstall  Removes everything it instal…  │  
+  ╰──────────────────────────────────────────────────────╯  
+     enter finish                                           
+                                                            

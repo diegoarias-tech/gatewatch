@@ -1,0 +1,2 @@
+{"MESSAGE":"Started session-3.scope.","SYSLOG_IDENTIFIER":"systemd"}
+{"MESSAGE":"Accepted publickey for alice from 203.0.113.7 port 51234 ssh2","SYSLOG_IDENTIFIER":"sshd"}

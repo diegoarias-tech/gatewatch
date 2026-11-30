@@ -1,0 +1,14 @@
+---
+- name: Install gatewatch
+  hosts: servers
+  become: true
+  vars:
+    gatewatch_version: 0.1.2
+    gatewatch_slack_mode: bot
+    gatewatch_slack_channel: C0123456789
+    gatewatch_slack_token: "{{ lookup('ansible.builtin.env', 'GATEWATCH_SLACK_TOKEN') }}"
+    gatewatch_quiet_networks:
+      - 100.64.0.0/10
+    gatewatch_pam_hook: true
+  roles:
+    - role: diegoarias_tech.gatewatch.gatewatch

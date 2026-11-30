@@ -1,0 +1,49 @@
+---
+dependency:
+  name: galaxy
+  options:
+    requirements-file: ${MOLECULE_SCENARIO_DIRECTORY}/../requirements.yml
+driver:
+  name: docker
+platforms:
+  - name: gatewatch-debian12
+    image: geerlingguy/docker-debian12-ansible:latest
+    pre_build_image: true
+    command: ""
+    privileged: true
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+  - name: gatewatch-ubuntu2404
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    command: ""
+    privileged: true
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+  - name: gatewatch-arch
+    image: archlinux:base
+    pre_build_image: true
+    command: /usr/lib/systemd/systemd
+    privileged: true
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+provisioner:
+  name: ansible
+  playbooks:
+    prepare: ../resources/prepare.yml
+    converge: ../resources/converge.yml
+  inventory:
+    group_vars:
+      all:
+        gatewatch_slack_mode: bot
+        gatewatch_slack_token: xoxb-molecule-not-a-real-token
+        gatewatch_slack_channel: C0MOLECULE
+        gatewatch_quiet_networks:
+          - 10.0.0.0/8
+        gatewatch_version: "{{ lookup('ansible.builtin.env', 'GATEWATCH_VERSION') }}"
+        gatewatch_release_url: http://127.0.0.1:8000
+        gatewatch_setup_environment:
+          GATEWATCH_SLACK_API_URL: http://127.0.0.1:8099/api

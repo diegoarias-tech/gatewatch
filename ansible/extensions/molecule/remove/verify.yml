@@ -1,0 +1,25 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Read the gatewatch unit
+      ansible.builtin.systemd_service:
+        name: gatewatch.service
+      register: gatewatch_unit
+
+    - name: Look for what gatewatch leaves on disk
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - /usr/bin/gatewatch
+        - /etc/gatewatch
+        - /var/lib/gatewatch
+      register: gatewatch_leftovers
+
+    - name: Check nothing of gatewatch is left
+      ansible.builtin.assert:
+        that:
+          - gatewatch_unit.status.LoadState == 'not-found'
+          - gatewatch_leftovers.results | selectattr('stat.exists') | list | length == 0
+        fail_msg: "Left behind: {{ gatewatch_leftovers.results | selectattr('stat.exists') | map(attribute='item') | list }}"

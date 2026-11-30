@@ -1,0 +1,22 @@
+{
+  "attachments": [
+    {
+      "color": "#a7aeb1",
+      "fallback": "gatewatch stopped on web-1 after a restart",
+      "blocks": [
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": ":octagonal_sign:  *gatewatch stopped* on web-1  |  after a restart  |  <!date^1795971922^{date_short_pretty} at {time_secs}|2026-11-29 17:05:22 UTC>  |  Debian 13  |  version 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

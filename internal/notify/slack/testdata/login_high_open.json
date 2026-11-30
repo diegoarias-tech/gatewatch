@@ -1,0 +1,38 @@
+{
+  "attachments": [
+    {
+      "color": "#f59e0b",
+      "fallback": "[OPEN] High: deploy logged in to web-1 from 198.51.100.20",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":closed_lock_with_key:  *SSH login on web-1*\n`deploy`  from  `198.51.100.20`  with key  `q2Xh8m3Rk1vZ`\n🇫🇷  France, Orange AS3215",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "First login from this network",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*OPEN*  |  High  |  <!date^1795971852^{date_short_pretty} at {time_secs}|2026-11-29 17:04:12 UTC>  |  web-1  |  gatewatch 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

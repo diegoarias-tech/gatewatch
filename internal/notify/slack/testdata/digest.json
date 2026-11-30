@@ -1,0 +1,54 @@
+{
+  "attachments": [
+    {
+      "color": "#a7aeb1",
+      "fallback": "Failed SSH logins on web-1: 1311 attempts from 3 addresses",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":bar_chart:  *Failed SSH logins on web-1*",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "`203.0.113.7`  912 attempts  Netherlands, DigitalOcean\n`root`, `ubuntu` and 37 accounts that do not exist",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "`198.51.100.99`  388 attempts  China, Chinanet\n`root` and 112 accounts that do not exist",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "`192.0.2.14`  11 attempts\n11 accounts that do not exist",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "1311 attempts from 3 addresses  |  <!date^1795885452^{date_short_pretty} at {time_secs}|2026-11-28 17:04:12 UTC> to <!date^1795971852^{date_short_pretty} at {time_secs}|2026-11-29 17:04:12 UTC>  |  web-1  |  gatewatch 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

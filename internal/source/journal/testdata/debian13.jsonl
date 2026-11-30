@@ -1,0 +1,9 @@
+{"__CURSOR":"s=8f2a;i=41;b=c41e;m=41;t=41;x=41","__REALTIME_TIMESTAMP":"1764600000000000","SYSLOG_IDENTIFIER":"sshd-session","_PID":"2101","MESSAGE":"Accepted publickey for root from 192.0.2.10 port 41000 ssh2: RSA SHA256:3q2+7w9pL0aXcVbN1mK2jH4gF6dS8aQ0wE2rT4yU6iO"}
+{"__CURSOR":"s=8f2a;i=42;b=c41e;m=42;t=42;x=42","__REALTIME_TIMESTAMP":"1764600001000000","SYSLOG_IDENTIFIER":"sshd-session","_PID":"2102","MESSAGE":"Invalid user  from 198.51.100.77 port 39990"}
+{"__CURSOR":"s=8f2a;i=43;b=c41e;m=43;t=43;x=43","__REALTIME_TIMESTAMP":"1764600002000000","SYSLOG_IDENTIFIER":"sshd-auth","_PID":"2103","MESSAGE":"Failed publickey for root from 198.51.100.78 port 39991 ssh2: ED25519 SHA256:abc"}
+{"__CURSOR":"s=8f2a;i=44;b=c41e;m=44;t=44;x=44","__REALTIME_TIMESTAMP":"1764600003000000","SYSLOG_IDENTIFIER":"sshd-session","_PID":"2104","MESSAGE":"Accepted keyboard-interactive/pam for deploy from 203.0.113.5 port 50505 ssh2"}
+{"__CURSOR":"s=8f2a;i=45;b=c41e;m=45;t=45;x=45","__REALTIME_TIMESTAMP":"1764600004000000","SYSLOG_IDENTIFIER":"sshd-session","_PID":"2105","MESSAGE":[73,110,118,97,108,105,100,32,117,115,101,114,32,255,254,32,102,114,111,109,32,49,57,56,46,53,49,46,49,48,48,46,57,32,112,111,114,116,32,49,50,51,52]}
+{"__CURSOR":"s=8f2a;i=46;b=c41e;m=46;t=46;x=46","__REALTIME_TIMESTAMP":"1764600005000000","SYSLOG_IDENTIFIER":"userdel","_PID":"2200","MESSAGE":"delete user 'olddev'"}
+{"__CURSOR":"s=8f2a;i=47;b=c41e;m=47;t=47;x=47","__REALTIME_TIMESTAMP":"1764600006000000","SYSLOG_IDENTIFIER":"groupadd","_PID":"2201","MESSAGE":"new group: name=ops, GID=1005"}
+{"__CURSOR":"s=8f2a;i=48;b=c41e;m=48;t=48;x=48","__REALTIME_TIMESTAMP":"1764600007000000","SYSLOG_IDENTIFIER":"groupdel","_PID":"2202","MESSAGE":"group 'legacy' removed"}
+{"__CURSOR":"s=8f2a;i=49;b=c41e;m=49;t=49;x=49","__REALTIME_TIMESTAMP":"1764600008000000","SYSLOG_IDENTIFIER":"chpasswd","_PID":"2203","MESSAGE":"pam_unix(chpasswd:chauthtok): password changed for deploy"}

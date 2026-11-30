@@ -1,0 +1,23 @@
+---
+gatewatch_state: present
+gatewatch_version: 0.1.2
+gatewatch_release_url: https://github.com/diegoarias-tech/gatewatch/releases/download
+
+gatewatch_slack_mode: bot
+gatewatch_slack_channel: ""
+
+gatewatch_watch:
+  - logins
+  - failures
+  - privilege
+  - accounts
+  - files
+  - ports
+  - boot
+gatewatch_quiet_networks: []
+gatewatch_host_name: ""
+gatewatch_pam_hook: false
+gatewatch_failure_digest: false
+gatewatch_spike_alert: false
+
+gatewatch_setup_environment: {}

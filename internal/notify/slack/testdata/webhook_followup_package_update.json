@@ -1,0 +1,30 @@
+{
+  "attachments": [
+    {
+      "color": "#3b82f6",
+      "fallback": "[UPDATED] Medium: modified /etc/ssh/sshd_config on web-1",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":package:  *Package update on web-1*\n`/etc/ssh/sshd_config`  modified",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*UPDATED*  |  Medium  |  <!date^1795971852^{date_short_pretty} at {time_secs}|2026-11-29 17:04:12 UTC>  |  web-1  |  gatewatch 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

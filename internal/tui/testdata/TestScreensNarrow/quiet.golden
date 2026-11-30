@@ -1,0 +1,14 @@
+                                                            
+  ╭──────────────────────────────────────────────────────╮  
+  │  ✓ ✓ ✓ ● Quiet ○ ○ ○                                 │  
+  │  ━━━━━━━━━━━━━─────────────────────────────────────  │  
+  │                                                      │  
+  │  Logins from these networks raise no alert.          │  
+  │  Optional. Leave it empty to treat every network t…  │  
+  │                                                      │  
+  │  ✓  Tailscale found, its range is filled in          │  
+  │                                                      │  
+  │  › 100.64.0.0/10                                     │  
+  ╰──────────────────────────────────────────────────────╯  
+     enter continue   esc back   ctrl+c quit                
+                                                            

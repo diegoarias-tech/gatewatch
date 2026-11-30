@@ -1,0 +1,6 @@
+# managed by hand
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJrqiwCGQUC3pR+DjigpClufrd/yeZYZ5UN+wtZ9ifeJ alice@laptop
+
+from="10.0.0.0/8",command="/usr/bin/backup --dir \"a b\"",no-pty ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFjD8kMtRdpvBM8Ge04FTslSJ5/HRdSfN8/Ax52mZgXyfo7RVd7JJ+l6kbQRWWqjuSbMwD72SB+nlI/7GYFo7q0= bob
+ssh-rsa not-base64 broken
+ssh-ed25519 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFjD8kMtRdpvBM8Ge04FTslSJ5/HRdSfN8/Ax52mZgXyfo7RVd7JJ+l6kbQRWWqjuSbMwD72SB+nlI/7GYFo7q0= mismatched type

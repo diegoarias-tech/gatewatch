@@ -1,0 +1,46 @@
+{
+  "attachments": [
+    {
+      "color": "#22c55e",
+      "fallback": "[CLOSED] Critical: deploy logged in to web-1 after 41 failed attempts from 203.0.113.7, closed after 6m 12s",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":closed_lock_with_key:  *SSH login on web-1*\n`deploy`  from  `203.0.113.7`  with key  `q2Xh8m3Rk1vZ`\n🇳🇱  Netherlands, DigitalOcean AS14061",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "41 failed attempts from this address in the last 15 minutes, first login from this country, a new key was added to authorized_keys during this session",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "`+0:42`  deploy became root with sudo, 3 times\n`+1:10`  added 1 key to /root/.ssh/authorized_keys\n`+3:05`  opened port 4444/tcp for nc\n`+6:12`  deploy logged out",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*CLOSED*  |  Critical  |  <!date^1795971852^{date_short_pretty} at {time_secs}|2026-11-29 17:04:12 UTC>  |  closed after 6m 12s  |  web-1  |  gatewatch 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

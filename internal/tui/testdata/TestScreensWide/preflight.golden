@@ -1,0 +1,16 @@
+                                                                                                    
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────╮  
+  │  ● Preflight   ○ Slack   ○ Watch   ○ Quiet   ○ PAM   ○ Review   ○ Install                    │  
+  │  ━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────  │  
+  │                                                                                              │  
+  │  ✓  System          Ubuntu 24.04.4 LTS                                                       │  
+  │  ✓  SSH server      OpenSSH 9.6p1 via ssh.socket                                             │  
+  │  ✓  Journal         readable                                                                 │  
+  │  !  Logins          passwords allowed                                                        │  
+  │     Turn off PasswordAuthentication and KbdInteractiveAuthentication                         │  
+  │  ✓  Existing setup  none                                                                     │  
+  │                                                                                              │  
+  │  1 warning, setup can go on                                                                  │  
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯  
+     enter continue   r run again   ctrl+c quit                                                     
+                                                                                                    

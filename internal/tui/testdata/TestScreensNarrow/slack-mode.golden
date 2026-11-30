@@ -1,0 +1,12 @@
+                                                            
+  ╭──────────────────────────────────────────────────────╮  
+  │  ✓ ● Slack ○ ○ ○ ○ ○                                 │  
+  │  ━━━━━━━━━─────────────────────────────────────────  │  
+  │                                                      │  
+  │  How should gatewatch reach Slack?                   │  
+  │                                                      │  
+  │  ›  Slack app         Recommended, updates alerts …  │  
+  │     Incoming webhook  One URL, cannot edit alerts    │  
+  ╰──────────────────────────────────────────────────────╯  
+     ↑↓ choose   enter select   esc back   ctrl+c quit      
+                                                            

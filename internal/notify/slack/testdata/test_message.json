@@ -1,0 +1,30 @@
+{
+  "attachments": [
+    {
+      "color": "#3b82f6",
+      "fallback": "[TEST] gatewatch can post to this channel",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":satellite_antenna:  *gatewatch test message*",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*TEST*  |  posted by gatewatch test, edited once to prove edits work",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}

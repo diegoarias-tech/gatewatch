@@ -1,0 +1,73 @@
+---
+argument_specs:
+  main:
+    short_description: Install, configure or remove gatewatch.
+    description:
+      - Installs the gatewatch release package for the host's distribution, checked against the release's checksums.txt.
+      - Configures it by running C(gatewatch setup --non-interactive), the same code path as the interactive setup,
+        so the role never writes the configuration file itself.
+      - With O(gatewatch_state=absent), runs C(gatewatch uninstall --purge --yes) and removes the package.
+    author:
+      - Diego Arias
+    options:
+      gatewatch_state:
+        type: str
+        choices: [present, absent]
+        default: present
+        description: Whether gatewatch is installed and configured, or removed with its configuration, credentials and state.
+      gatewatch_version:
+        type: str
+        default: 0.1.2
+        description: The release to install, without the leading v. Changing it upgrades or downgrades the package.
+      gatewatch_release_url:
+        type: str
+        default: https://github.com/diegoarias-tech/gatewatch/releases/download
+        description: Base URL of the releases. Point it at a mirror on a host without access to GitHub; it must serve the same file names and checksums.txt.
+      gatewatch_slack_mode:
+        type: str
+        choices: [bot, webhook]
+        default: bot
+        description: How gatewatch posts. V(bot) edits one message per incident as new events arrive; V(webhook) posts a new message each time.
+      gatewatch_slack_token:
+        type: str
+        no_log: true
+        description: The Slack bot token (xoxb-). Required when O(gatewatch_slack_mode=bot). Supply it from a vault or a lookup, never in plain text.
+      gatewatch_slack_webhook:
+        type: str
+        no_log: true
+        description: The Slack incoming webhook URL. Required when O(gatewatch_slack_mode=webhook).
+      gatewatch_slack_channel:
+        type: str
+        default: ""
+        description: The channel ID (starts with C or G) the bot posts in. Required when O(gatewatch_slack_mode=bot).
+      gatewatch_watch:
+        type: list
+        elements: str
+        choices: [logins, failures, privilege, accounts, files, ports, boot]
+        default: [logins, failures, privilege, accounts, files, ports, boot]
+        description: What gatewatch watches. A source left out is turned off.
+      gatewatch_quiet_networks:
+        type: list
+        elements: str
+        default: []
+        description: Networks in CIDR form whose logins raise no alert (Info, counted in the digest when it is on), such as an office range or a tailnet.
+      gatewatch_host_name:
+        type: str
+        default: ""
+        description: The name shown for this host in Slack. Empty uses the host's own name.
+      gatewatch_pam_hook:
+        type: bool
+        default: false
+        description: Install the PAM session hook, which reports a login the moment it opens rather than when the journal is read.
+      gatewatch_failure_digest:
+        type: bool
+        default: false
+        description: Send a daily digest of failed logins. Off by default, since bots try passwords on every public server all day.
+      gatewatch_spike_alert:
+        type: bool
+        default: false
+        description: Alert when failed logins pass 30 a minute. Off by default for the same reason.
+      gatewatch_setup_environment:
+        type: dict
+        default: {}
+        description: Environment variables for the setup command, such as C(HTTPS_PROXY) on a host that reaches Slack through a proxy.

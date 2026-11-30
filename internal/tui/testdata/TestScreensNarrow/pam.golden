@@ -1,0 +1,12 @@
+                                                            
+  ╭──────────────────────────────────────────────────────╮  
+  │  ✓ ✓ ✓ ✓ ● PAM ○ ○                                   │  
+  │  ━━━━━━━━━━━━━─────────────────────────────────────  │  
+  │                                                      │  
+  │  Alert the moment an SSH session opens.              │  
+  │  Adds one line to /etc/pam.d/sshd. Off by default.   │  
+  │                                                      │  
+  │  ◉ No PAM hook    ○ Add PAM hook                     │  
+  ╰──────────────────────────────────────────────────────╯  
+     ←→ choose   enter continue   esc back   ctrl+c qu…     
+                                                            

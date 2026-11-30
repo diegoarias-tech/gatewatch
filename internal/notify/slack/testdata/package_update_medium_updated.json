@@ -1,0 +1,48 @@
+{
+  "attachments": [
+    {
+      "color": "#3b82f6",
+      "fallback": "[UPDATED] Medium: package update changed 5 watched files on web-1",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":package:  *Package update on web-1*",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "`dpkg`  changed 5 watched files\n/etc/pam.d/common-auth, /etc/pam.d/common-password, /etc/pam.d/common-session, /etc/pam.d/common-session-noninteractive, /etc/ssh/sshd_config",
+            "verbatim": true
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "libpam0g 1.5.3-5ubuntu5.7, libpam-modules 1.5.3-5ubuntu5.7, libpam-runtime 1.5.3-5ubuntu5.7 and openssh-server 1:9.6p1-3ubuntu13.15",
+              "verbatim": true
+            }
+          ]
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "*UPDATED*  |  Medium  |  <!date^1795971852^{date_short_pretty} at {time_secs}|2026-11-29 17:04:12 UTC>  |  web-1  |  gatewatch 0.1.2",
+              "verbatim": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unfurl_links": false,
+  "unfurl_media": false
+}
