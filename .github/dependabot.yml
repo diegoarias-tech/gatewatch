@@ -30,3 +30,13 @@ updates:
     groups:
       ansible:
         patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories: ["/test/e2e/images/*"]
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: bump
+    groups:
+      images:
+        patterns: ["*"]

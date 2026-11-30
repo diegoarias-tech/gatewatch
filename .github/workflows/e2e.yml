@@ -105,7 +105,7 @@ jobs:
           version=${version%_amd64.deb}
           echo "GATEWATCH_VERSION=${version//\~/-}" >> "$GITHUB_ENV"
           echo "GATEWATCH_PACKAGES=$PWD" >> "$GITHUB_ENV"
-      - run: python -m pip install -r ansible/extensions/requirements.txt
+      - run: python -m pip install --require-hashes -r ansible/extensions/requirements.txt
       - name: install the collection from this checkout
         run: |
           ansible-galaxy collection build ansible --output-path "$RUNNER_TEMP/collection"

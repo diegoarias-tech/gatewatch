@@ -4,7 +4,7 @@ gatewatch runs on servers and reports who logs in to them, so a flaw in it can m
 
 ## Reporting a vulnerability
 
-Please report it privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability**. This creates a private security advisory that only the maintainers can see.
+Please report it privately through GitHub, at https://github.com/diegoarias-tech/gatewatch/security/advisories/new, or open the repository's **Security** tab and choose **Report a vulnerability**. This creates a private security advisory that only the maintainers can see.
 
 Please do not open a public issue, pull request or discussion for a vulnerability.
 
