@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Usage: test/e2e/run.sh <debian-12|debian-13|ubuntu-22.04|ubuntu-24.04|archlinux> [dist-dir]
+# Usage: test/e2e/run.sh <debian-12|debian-13|ubuntu-22.04|ubuntu-24.04|ubuntu-26.04|archlinux> [dist-dir]
 set -euo pipefail
 
-distro=${1:?usage: test/e2e/run.sh <debian-12|debian-13|ubuntu-22.04|ubuntu-24.04|archlinux> [dist-dir]}
+distro=${1:?usage: test/e2e/run.sh <debian-12|debian-13|ubuntu-22.04|ubuntu-24.04|ubuntu-26.04|archlinux> [dist-dir]}
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 dist=$(cd "${2:-$root/dist}" && pwd)
@@ -212,7 +212,7 @@ check "journalctl -u gatewatch has output" test -s "$work/gatewatch.journal"
 check "the token is not in journalctl -u gatewatch" sh -c "! grep -qF '$token' '$work/gatewatch.journal'"
 
 say "scenario: a package update changes a PAM file"
-in_box sh -c "cp \"\$(command -v sleep)\" /tmp/dpkg"
+in_box sh -c "printf '#!/bin/sh\nsleep \"\$1\"\n' > /tmp/dpkg && chmod +x /tmp/dpkg"
 docker exec -d "$name" /tmp/dpkg 30
 sleep 1
 in_box sh -c 'printf "# e2e package update\n" > /etc/pam.d/e2e-update'
