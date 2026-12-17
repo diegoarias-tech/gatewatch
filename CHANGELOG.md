@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Ubuntu 26.04 is tested in CI, by the end-to-end suite and the one-line installer, and listed as supported.
 
+### Security
+
+- gatewatch builds with Go 1.27.5, which fixes GO-2026-7038, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in `net/http` and `encoding/json` that `govulncheck` reports as reachable.
+
 ## [0.1.2] - 2026-11-30
 
 ### Added
