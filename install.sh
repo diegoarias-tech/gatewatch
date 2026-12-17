@@ -13,6 +13,7 @@ version=""
 dry_run=0
 no_setup=0
 assume_yes=0
+skip_verify=0
 tmp=""
 
 usage() {
@@ -25,6 +26,9 @@ Usage: install.sh [options]
   --dry-run          download and verify, print every action, change nothing
   --no-setup         install only, do not start 'gatewatch setup'
   --yes              do not ask for confirmation
+  --insecure-skip-verify
+                     install even when cosign is missing and the
+                     signature cannot be checked
   --help             show this help
 
 Supported: Debian 12 and 13, Ubuntu 22.04, 24.04 and 26.04, Arch Linux; amd64 and arm64.
@@ -76,6 +80,7 @@ while [ $# -gt 0 ]; do
 	--dry-run) dry_run=1 && shift ;;
 	--no-setup) no_setup=1 && shift ;;
 	--yes | -y) assume_yes=1 && shift ;;
+	--insecure-skip-verify) skip_verify=1 && shift ;;
 	--help | -h) usage && exit 0 ;;
 	*) die "unknown option '$1' (see --help)" ;;
 	esac
@@ -153,8 +158,25 @@ if command -v cosign >/dev/null 2>&1; then
 		"$tmp/checksums.txt" >/dev/null 2>&1 || die "the signature on checksums.txt does not verify"
 	ok "signature verified with cosign"
 else
-	say "${dim}cosign not found, signature not checked. To check it yourself:${reset}"
-	say "${dim}cosign verify-blob --bundle checksums.txt.sigstore.json --certificate-identity-regexp '$IDENTITY_RE' --certificate-oidc-issuer $ISSUER checksums.txt${reset}"
+	say "${red}cosign not found, so the signature on checksums.txt cannot be checked.${reset}"
+	case "$distro:$release" in
+	debian:13 | ubuntu:26.04) say "install it with: ${bold}${sudo:+$sudo }apt-get install cosign${reset}" ;;
+	arch:* | archarm:*) say "install it with: ${bold}${sudo:+$sudo }pacman -S cosign${reset}" ;;
+	*) say "install the cosign .deb from ${bold}https://github.com/sigstore/cosign/releases${reset}" ;;
+	esac
+	say "${dim}or check it yourself: cosign verify-blob --bundle checksums.txt.sigstore.json --certificate-identity-regexp '$IDENTITY_RE' --certificate-oidc-issuer $ISSUER checksums.txt${reset}"
+	if [ "$skip_verify" -eq 1 ] || [ "$dry_run" -eq 1 ]; then
+		say "${red}continuing without a signature check${reset}"
+	elif [ "$assume_yes" -eq 1 ] || ! (: </dev/tty) 2>/dev/null; then
+		die "refusing to install unsigned; install cosign, or pass --insecure-skip-verify"
+	else
+		printf '  install without a signature check? [y/N] ' >&2
+		read -r answer </dev/tty || answer=n
+		case "$answer" in
+		y | Y | yes | YES) ;;
+		*) die "cancelled, nothing was changed" ;;
+		esac
+	fi
 fi
 
 say "downloading $pkg"

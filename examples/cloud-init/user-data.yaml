@@ -7,7 +7,9 @@ write_files:
     content: xoxb-REPLACE-WITH-YOUR-BOT-TOKEN
 
 runcmd:
-  - curl -fsSL https://github.com/diegoarias-tech/gatewatch/releases/latest/download/install.sh | sh -s -- --no-setup --yes
+  # Without cosign on the image the installer cannot check the release signature and stops; drop
+  # --insecure-skip-verify once your image ships cosign.
+  - curl -fsSL https://github.com/diegoarias-tech/gatewatch/releases/latest/download/install.sh | sh -s -- --no-setup --yes --insecure-skip-verify
   - >-
     sh -c 'gatewatch setup --non-interactive
     --slack-mode bot

@@ -6,7 +6,9 @@ Run the installer, then the setup:
 curl -fsSL https://github.com/diegoarias-tech/gatewatch/releases/latest/download/install.sh | sh
 ```
 
-The installer is one POSIX `sh` file. It picks the package for your system from the latest release, checks the cosign signature on `checksums.txt` when `cosign` is installed (and prints the command to check it yourself when it is not), checks the package's sha256, asks before it installs, then starts `gatewatch setup`. `--version vX.Y.Z` pins a release, `--dry-run` changes nothing, `--no-setup` stops after the install and `--yes` skips the question.
+The installer is one POSIX `sh` file. It picks the package for your system from the latest release, checks the cosign signature on `checksums.txt`, checks the package's sha256, asks before it installs, then starts `gatewatch setup`. `--version vX.Y.Z` pins a release, `--dry-run` changes nothing, `--no-setup` stops after the install and `--yes` skips the question.
+
+Without `cosign` the installer cannot check the signature. It says where to get `cosign` for your system, then asks before it goes on, with no as the default. Unattended, with `--yes` or without a terminal, it stops instead, unless you pass `--insecure-skip-verify`. Debian 13, Ubuntu 26.04 and Arch Linux package `cosign`; on Debian 12 and Ubuntu 22.04 and 24.04, install the `.deb` from [its releases](https://github.com/sigstore/cosign/releases).
 
 ## Verified install
 

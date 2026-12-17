@@ -22,7 +22,7 @@
 curl -fsSL https://github.com/diegoarias-tech/gatewatch/releases/latest/download/install.sh | sh
 ```
 
-The installer checks the package's checksum, and its signature when `cosign` is installed, asks before it installs, then opens the setup. Packages for Debian, Ubuntu and Arch Linux, on amd64 and arm64, are tested end to end in CI. Verifying a release by hand, automation with Ansible or cloud-init, and everything it writes to your server are in [docs/install.md](docs/install.md).
+The installer checks the package's checksum, and its signature with `cosign`, asks before it installs (and before it goes on without `cosign`), then opens the setup. Packages for Debian, Ubuntu and Arch Linux, on amd64 and arm64, are tested end to end in CI. Verifying a release by hand, automation with Ansible or cloud-init, and everything it writes to your server are in [docs/install.md](docs/install.md).
 
 ## Setup
 
